@@ -2,12 +2,14 @@
 
 ## 0) Modelo de seguridad MONOEMPRESA
 
-El ERP opera sobre una única base operativa.
+El ERP opera sobre una única base operativa (sin selector de **empresa** MULTI).
 
-* No existe tenant.
-* No existe `X-Company-Id`.
-* No existe Dictionary DB.
+* Instalación por **`X-Paq-Cliente`** (cliente de plataforma) — web y mobile nativo.
+* No existe `X-Company-Id` en el flujo operativo típico MONO.
+* No existe Dictionary DB multiempresa.
 * Usuarios, roles y permisos residen en la misma base operativa.
+
+**Flutter:** sesión y token en almacenamiento seguro; ver `docs/00-Contexto/mobile-native/almacenamiento-y-aislamiento.md`.
 
 ## Regla
 

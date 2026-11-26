@@ -21,6 +21,8 @@ Esta carpeta no describe una implementación técnica puntual ni un producto esp
 |---------|-----------|
 | [envelope-respuestas.md](./00-arquitectura-api/envelope-respuestas.md) | Formato JSON obligatorio: `error`, `respuesta`, `resultado` |
 | [00-instalacion-scaffold-fullstack.md](./00-instalacion-scaffold-fullstack.md) | **Instalación inicial** Laravel 10 + envelope + React/Vite/DevExtreme |
+| [00-instalacion-scaffold-mobile-native.md](./00-instalacion-scaffold-mobile-native.md) | Scaffold Flutter + overlay MONO |
+| [mobile-native/README.md](./mobile-native/README.md) | Tenancy mobile nativo (tenant-first, headers, storage) |
 
 ### `01-experiencia-base`
 

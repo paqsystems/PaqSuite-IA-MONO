@@ -4,9 +4,10 @@
 
 La API REST debe servir a todos los frontends del sistema.
 
-* Web y mobile consumen los mismos endpoints.
+* Web, Capacitor y **Flutter** (`mobile/`) consumen los mismos endpoints y envelope.
 * Cualquier nuevo frontend debe poder usar la misma API sin cambios en backend.
-* El contrato es único y compartido.
+* El contrato es único y compartido; la superficie consumidora es agnóstica para el backend.
+* Cliente Flutter instalado: ver headers en `docs/00-Contexto/mobile-native/contexto-api-y-headers.md`.
 
 ## 1) Formato estándar de respuesta (SIEMPRE)
 

@@ -21,3 +21,7 @@ Enlace directo: [003 – Tareas Programadas (HU)](../../03-historias-usuario/003
 ## Tareas técnicas (TR)
 
 Índice: [003 – Tareas Programadas (TR)](../../04-tareas/003-Tareas-Programadas/README.md).
+
+## Procesos de referencia
+
+- [Backups programables Mono / Multi](./backups-programables-mono-multi.md) — contrato del proceso de backup de BD sobre el scheduler existente.

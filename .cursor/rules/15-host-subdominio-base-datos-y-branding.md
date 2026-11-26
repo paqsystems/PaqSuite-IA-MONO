@@ -16,8 +16,10 @@ Apunta a proyectos PaqSystems desplegados con URLs de tipo subdominio bajo `paqs
 En productos **MONO**, la resolución de host, redirect y SQL **no** usa la tabla de la sección 5 como única verdad: ver **`docs/_base/resolucion-host-cliente-sql-mono.md`**.
 
 - **Entrada:** `{cliente}.{proyecto}.paqsystems.com`
-- **Redirect a:** `frontend.{proyecto}.paqsystems.com` (conservando `{cliente}`)
-- **API:** `backend.{proyecto}.paqsystems.com` con header **`X-Paq-Cliente`**
+- **Redirect a:** `https://{proyecto}paqsystems.vercel.app/?cliente={cliente}` (raíz + query **MUST**; cookie del host de entrada **no** llega a Vercel)
+- **API:** Forge `https://backend{proyecto}paqsystems.on-forge.com/` con header **`X-Paq-Cliente`**
+- **SPA:** persistir `{cliente}` en `main.tsx` **antes** del Router (regla BASE `20-frontend/34-cliente-bridge-spa.mdc`)
+- **App Flutter instalada:** tenant vía **login** + header `X-Paq-Cliente` (no puente `{cliente}` del navegador) — `docs/00-Contexto/mobile-native/login-tenant-first.md`
 - **SQL:** fila en `EMPRESAS_CONEXION` por `{proyecto}` + `{cliente}`
 - **Desarrollo:** `cliente = demo` (salvo otro slug en OpenSpec del producto)
 
@@ -25,9 +27,11 @@ Un artefacto de frontend y un artefacto de backend **por `{proyecto}`**; **no** 
 
 Esta regla **15** aplica en MONO **logo** (mismo `{cliente}`) y **conectividad SQL privada** (sección 6). Índice: `docs/_mono/README-host-y-tenant.md`.
 
-### 1.2) Proyectos MULTI o modelo clásico por host
+### 1.2) Proyectos MULTI (ERP / TANGO)
 
-Las secciones 2–5 siguientes describen resolución directa `paqsystems_{proyecto}_{cliente}` desde el host sin redirect MONO (multi-empresa ERP / productos que no usen el patrón `frontend.{proyecto}` / `backend.{proyecto}`).
+MULTI **también** usa `{cliente}.{proyecto}` → Vercel con `?cliente=` y `X-Paq-Cliente`. Lo que añade MULTI es **`X-Company-Id`** (empresa dentro de esa instalación), no un reemplazo del puente.
+
+Paralelo: **`.cursor/rules/multi/15-instalacion-cliente-bridge.mdc`**. No usar las secciones 2–5 de esta regla 15 como única verdad de SQL en MULTI (Dictionary / Company).
 
 ---
 

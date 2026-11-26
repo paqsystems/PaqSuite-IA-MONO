@@ -28,6 +28,7 @@ Actualmente incluye:
 
 * Una aplicación ERP MONOEMPRESA
 * Una aplicación web con backend (Laravel), frontend (React), tests y deploy
+* Opcionalmente **Capacitor** en `frontend/` o cliente **Flutter** en `mobile/` (misma API; ver `docs/_base/01-mobile/`)
 * Un sistema con autenticación, roles y permisos
 * Una arquitectura modular reutilizable
 
@@ -75,7 +76,8 @@ a nivel base operativa única:
 * Arquitectura por capas (Controller → Service → Domain → Repository)
 * API REST (`/api/v1/`)
 * Autenticación Sanctum
-* Tests unitarios, integración y E2E
+* Tests: PHPUnit; web → Vitest/Playwright; Flutter → `flutter test` (ver `docs/_base/98-metodologia/tipos-tr-y-superficies.md`)
+* Scaffold mobile nativo: `docs/00-Contexto/00-instalacion-scaffold-mobile-native.md`
 
 ## Referencias
 

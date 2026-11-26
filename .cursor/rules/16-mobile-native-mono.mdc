@@ -1,0 +1,18 @@
+---
+description: Flutter nativo — tenancy MONO (headers, login, storage)
+globs:
+  - "**/mobile/**"
+alwaysApply: false
+---
+
+# Mobile nativo MONO
+
+BASE: `80-mobile/native/01-flutter-arquitectura.mdc` + `docs/00-Contexto/mobile-native/*` (este paquete).
+
+## MUST
+
+1. Login **tenant-first**; `X-Paq-Cliente` en todas las llamadas autenticadas.
+2. **No** selector de empresa MULTI ni `X-Company-Id` salvo migración documentada a MULTI.
+3. Config engranaje: solo URL API + health.
+4. Logout y cambio de tenant: invalidar caché/borradores con prefijo `{cliente}::`.
+5. Referencia Capacitor MONO: BASE `04-patron-login-tenant-mobile-mono.md`.

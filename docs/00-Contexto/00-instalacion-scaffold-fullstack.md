@@ -19,6 +19,8 @@ Guía operativa para **proyectos monoempresa** al crear o completar el scaffold 
 
 **Modo:** declarar **MONO** antes de instalar (sin `X-Company-Id`, tenancy vía `X-Paq-Cliente`).
 
+**Solo Flutter o web+Flutter:** usar además [`00-instalacion-scaffold-mobile-native.md`](./00-instalacion-scaffold-mobile-native.md) y prompt BASE `scaffold-mobile-nativo-inicio-proyecto.md` (no sustituye este doc si hay `backend/`+`frontend/`).
+
 ---
 
 ## 2) Orden de instalación
@@ -104,13 +106,34 @@ php artisan serve --port=8000
 | Variable | Ejemplo | Notas |
 |----------|---------|--------|
 | `APP_URL` | `http://localhost:8000` | |
-| `TENANT_HEADER_NAME` | `X-Paq-Cliente` | MONO |
+| `TENANT_HEADER_NAME` | `X-Paq-Cliente` | MONO (instalación / cliente) |
 | `TENANT_ALLOWED_CLIENTS` | `desarrollo,demo` | Stub hasta TR tenancy |
 | `TENANT_DEFAULT_CLIENT` | `desarrollo` | Desarrollo local |
 | `FRONTEND_URL` | `http://localhost:3000` | CORS / Sanctum stateful |
 | `L5_SWAGGER_GENERATE_ALWAYS` | `true` | Regenerar spec en local al abrir UI |
 | `L5_SWAGGER_CONST_HOST` | `http://localhost:8000` | Host por defecto en anotaciones |
-| `DB_*` | SQL Server / MySQL según producto | PedidosWeb: `sqlsrv` |
+| `DB_*` | SQL Server / MySQL según producto | Referencia de diseño: `sqlsrv` |
+
+#### 3.3.1 Framework — tenancy unificado (obligatorio en scaffold)
+
+Crear `backend/config/paqsuite.php` y declarar en `.env.example` (MONO canónico):
+
+```env
+PAQSUITE_TENANCY=single
+PAQSUITE_DB=unified
+PAQSUITE_HEADER_CLIENTE=X-Paq-Cliente
+PAQSUITE_HEADER_COMPANY=X-Company-Id
+PAQSUITE_DB_DRIVER_REFERENCE=sqlsrv
+```
+
+| Variable | Valor MONO | Rol |
+|----------|------------|-----|
+| `PAQSUITE_TENANCY` | `single` | Una empresa operativa |
+| `PAQSUITE_DB` | `unified` | Dictionary = Operativa |
+| `PAQSUITE_HEADER_CLIENTE` | `X-Paq-Cliente` | Instalación → `EMPRESAS_CONEXION` |
+| `PAQSUITE_HEADER_COMPANY` | `X-Company-Id` | Empresa (auto-inyectable en single) |
+
+Norma: PaqSuite-IA-FRAMEWORK `docs/10-overrides-framework/03-variables-tenancy-db.md`. Incluir aunque la lógica completa se complete en slices posteriores.
 
 ### 3.4 Pendiente en slices (no bloquea scaffold)
 
@@ -191,6 +214,7 @@ Proxy `/api` → `http://localhost:8000` para evitar CORS en local.
 
 | Check | Comando | Esperado |
 |-------|---------|----------|
+| Config plataforma | Revisar `.env.example` + `config/paqsuite.php` | `PAQSUITE_TENANCY=single`, `PAQSUITE_DB=unified` |
 | Backend tests | `cd backend && php artisan test` | verde (health + ApiResponse) |
 | Health HTTP | `GET http://localhost:8000/api/v1/health` | `error: 0`, `resultado.status: up` |
 | OpenAPI UI | `GET http://localhost:8000/api/documentation` | Swagger UI 200 |
